@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ultra To‑Do — мінімалістичний менеджер справ</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-labelledby="h1">
+      <header>
+        <div class="stats" aria-live="polite" aria-atomic="true">
+          <span>Усього: <b id="statTotal">0</b></span>
+          <span>Виконано: <b id="statDone">0</b></span>
+        </div>
+      </header>
+
+      <div class="controls">
+        <form id="addForm" autocomplete="off">
+          <div class="input">
+            <span class="icon" aria-hidden="true">📝</span>
+            <label class="sr-only" for="newTodo">Нове завдання</label>
+            <input
+              id="newTodo"
+              name="newTodo"
+              placeholder="Що потрібно зробити?"
+            />
+          </div>
+          <button class="btn" type="submit">Додати</button>
+        </form>
+        <div class="filter" role="toolbar" aria-label="Фільтр списку">
+          <button
+            type="button"
+            class="flt"
+            data-filter="all"
+            aria-pressed="true"
+          >
+            Усі
+          </button>
+          <button
+            type="button"
+            class="flt"
+            data-filter="active"
+            aria-pressed="false"
+          >
+            Активні
+          </button>
+          <button
+            type="button"
+            class="flt"
+            data-filter="done"
+            aria-pressed="false"
+          >
+            Виконані
+          </button>
+        </div>
+      </div>
+
+      <div class="list-wrap">
+        <ul id="list" role="list" aria-label="Список справ"></ul>
+      </div>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>
